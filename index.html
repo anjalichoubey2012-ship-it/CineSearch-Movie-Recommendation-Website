@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width-device-width, initial-scale=1.0">
+
+        <title>Movies Search</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+
+        <header class="navbar">
+            <div class="logo">
+                CineSearch
+            </div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#movies">Movies</a>
+                <a href="#about">About</a>
+            </nav>
+        </header>
+
+        <main id="home">
+        <section class="hero">
+            <div class="hero-content">
+                <p class="small-title">WELCOME TO CINESEARCH</p>
+                <h1>
+                    Find Your Next
+                    <span>Favourite Movie</span>
+                </h1>
+                <p class="hero-text">
+                    Search through our movie collection and discover movies by title, genre and rating.
+                </p>
+                <a href="#movies" class="explore-btn">
+                    Explore Movies
+                </a>
+            </div>
+        </section>
+
+        <section class  ="movies-section" id="movies">
+         <div class="section-heading">
+         <div>
+            <p class="section-label">MOVIE COLLECTION</p>
+            <h2>Explore Movies</h2>
+         </div>
+         <p id="movie-count"></p>
+         </div>
+         <div class="controls">
+            <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="search-input" placeholder="Search for a movie..."">    
+            </div>
+            <select id="genre-filter">
+            <option value="ALL">ALL Genres</option>
+            <option value="Action">Action</option>
+            <option value="Animation">Animation</option>
+            <option value="Sci-Fi">Sci-Fi</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Drama">Drama</option>
+            <option value="Comedy">Comedy</option>
+            </select>
+            <button id="reset-button">
+             Reset
+            </button>
+        </div>
+        <div id="movie-container" class="movie-grid"></div>
+        <div id="no-results" class="no-results hidden">
+            <div class=""no-results-icon>
+             🎬
+            </div>
+            <h3>No Movies Found</h3>
+            <p>
+              Try searching for another movie or changing the genre.   
+            </p>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+     <p class="section-label">ABOUT</p>
+     <h2>Discover Something New</h2>
+     <p>
+        CineSearch is a simple movie discovery website created using HTML, CSS and modern JavaScript ES6.
+     </p>
+    </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+          © 2026 CineSearch | Built with HTML, CSS & JavaScript ES6
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+    
+  </body>
+</html>

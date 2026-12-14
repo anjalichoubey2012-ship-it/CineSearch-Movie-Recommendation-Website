@@ -1,0 +1,467 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html{
+    scroll-behavior:smooth;
+}
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0b0b0f;
+    color: white;
+}
+.navbar {
+    height: 70px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #101014;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+.navbar nav {
+    display: flex;
+    gap: 30px;
+}
+.navbar nav a {
+    color: #cccccc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.navbar nav a:hover {
+    color:white;
+}
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 80px 7%;
+
+    background:
+    linear-gradient(
+        90deg,
+        #0b0b0f 15%,
+        rgba(11, 11, 15, 0.85) 45%,
+    ),
+    url("https://image.tmdb.org/t/p/original/5UkzNSOK561c2QR4X7oM3AMrZ3.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.small-title,
+.section-label {
+    color: #ffcc00;
+    font-size:13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 58px;
+    line-height:1.05;
+    margin-bottom: 25px;
+}
+
+.hero h1 span{
+    color: #ffcc00;
+}
+
+.hero-text {
+    color: #cccccc;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.explore-btn {
+    display: inline-block;
+    background: #ffcc00;
+    color: #111;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.explore-btn:hover {
+    transform:translateY(-3px);
+}
+.movies-section {
+    padding: 80px 7%;
+}
+.section-heading {
+    display: flex;
+    justify-content:space-between;
+    align-items: end;
+    margin-bottom: 30px;
+}
+.section-heading h2 ,
+.about-section h2 {
+    font-size: 40px;
+}
+#movie-count {
+    color: #aaaaaa;
+}
+.controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+.search-box {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #17171d;
+    border: 1px solid #2d2d35;
+    border-radius: 8px;
+    padding: 0 15px;
+}
+.search-box input {
+    width: 100%;
+    padding: 15px 0;
+    border:none;
+    outline:none;
+    background:transparent;
+    color: white;
+    font-size: 15px;
+}
+
+.search-box input::placeholder {
+    color: #777777;
+}
+#genre-filter {
+    padding: 0 18px;
+    background: #17171d;
+    color:white;
+    border: 1px solid 2d2d35;
+    border-radius: 8px;
+    outline:none;
+    min-width: 160px;
+}
+#reset-button {
+    padding: 0 22px;
+    border: none;
+    background: #ffcc00;
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#reset-button:hover {
+    transform:translateY(-2px);
+}
+.movie-grid {
+    display: grid;
+    grid-template-columns:
+     repeat(auto-fit, minmax(210px, 1fr));
+    gap: 25px; 
+}
+.movie-card {
+    background: #15151b;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #25252d;
+    transition: 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-8px);
+    border-color: #ffcc00;
+}
+.movie-poster {
+    width:100%;
+    height: 310px;
+    object-fit: cover;
+    display: block;
+}
+.movie-info {
+    padding: 18px;
+}
+.movie-title {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+.movie-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.genre {
+    color: #999999;
+    font-size: 14px;
+}
+.rating {
+    background: #ffcc00;
+    color: #111;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight:bold;
+}
+
+.watch-button {
+    width: 100%;
+
+
+    padding: 10px;
+
+
+    border: 1px solid #33333b;
+
+
+    background: transparent;
+
+
+    color: white;
+
+
+    border-radius: 6px;
+
+
+    cursor: pointer;
+
+
+    transition: 0.3s;
+}
+
+
+.watch-button:hover {
+    background: #ffcc00;
+
+
+    color: #111;
+}
+
+
+
+
+/* =========================
+   NO RESULTS
+========================= */
+
+
+.no-results {
+    text-align: center;
+
+
+    padding: 80px 20px;
+}
+
+
+.no-results-icon {
+    font-size: 60px;
+
+
+    margin-bottom: 20px;
+}
+
+
+.no-results h3 {
+    font-size: 28px;
+
+
+    margin-bottom: 10px;
+}
+
+
+.no-results p {
+    color: #999999;
+}
+
+
+.hidden {
+    display: none;
+}
+
+
+
+
+/* =========================
+   ABOUT
+========================= */
+
+
+.about-section {
+    padding: 90px 7%;
+
+
+    text-align: center;
+
+
+    background: #111116;
+}
+
+
+.about-section h2 {
+    margin-bottom: 20px;
+}
+
+
+.about-section > p:last-child {
+    max-width: 650px;
+
+
+    margin: auto;
+
+
+    color: #aaaaaa;
+
+
+    line-height: 1.7;
+}
+
+
+
+
+/* =========================
+   FOOTER
+========================= */
+
+
+footer {
+    padding: 30px;
+
+
+    text-align: center;
+
+
+    color: #777777;
+
+
+    background: #08080b;
+}
+
+
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+
+@media (max-width: 700px) {
+
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+
+    .navbar nav a {
+        font-size: 13px;
+    }
+
+
+    .hero {
+        min-height: 500px;
+
+
+        padding: 60px 5%;
+
+
+        background:
+            linear-gradient(
+                rgba(11, 11, 15, 0.8),
+                rgba(11, 11, 15, 0.95)
+            ),
+            url("https://image.tmdb.org/t/p/original/5UkzNSOK561c2QR4X7oM3AMrZ3.jpg");
+
+
+        background-position: center;
+    }
+
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+
+    .movies-section {
+        padding: 60px 5%;
+    }
+
+
+    .section-heading {
+        align-items: start;
+
+
+        flex-direction: column;
+
+
+        gap: 10px;
+    }
+
+
+    .section-heading h2,
+    .about-section h2 {
+        font-size: 32px;
+    }
+
+
+    #genre-filter,
+    #reset-button {
+        height: 50px;
+    }
+
+
+    .movie-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+
+        gap: 15px;
+    }
+
+
+    .movie-poster {
+        height: 240px;
+    }
+
+
+    .movie-info {
+        padding: 12px;
+    }
+
+
+    .movie-title {
+        font-size: 17px;
+    }
+}
+
+
+@media (max-width: 450px) {
+
+
+    .movie-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .movie-poster {
+        height: 400px;
+    }
+}
+
